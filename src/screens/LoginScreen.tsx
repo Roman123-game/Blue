@@ -1,14 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { View, Text, TouchableOpacity, Alert, Image, Platform } from 'react-native';
-import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { View, Text, TouchableOpacity, Alert, Image } from 'react-native';
+// import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 import createStyles from './LoginScreen.styles';
 import { requestLoginPermissions } from '../bluetooth/Permissions';
 import ExitButton from '../components/ExitButton';
 import { useThemeColors } from '../theme';
 
-const GOOGLE_WEB_CLIENT_ID = '156247509469-b033e4d2s55de7lir9bcvl3sk0oi46qp.apps.googleusercontent.com';
-const GOOGLE_IOS_CLIENT_ID = '';
+// const GOOGLE_WEB_CLIENT_ID = '156247509469-b033e4d2s55de7lir9bcvl3sk0oi46qp.apps.googleusercontent.com';
+// const GOOGLE_IOS_CLIENT_ID = '';
 
 interface Props {
   onEnter?: (userName?: string) => void;
@@ -75,6 +75,7 @@ export default function LoginScreen({ onEnter }: Props) {
     }
   };
 
+  /*
   const handleLogin = async () => {
     if (requesting) {
       return;
@@ -125,6 +126,7 @@ export default function LoginScreen({ onEnter }: Props) {
       setRequesting(false);
     }
   };
+  */
 
   return (
     <View style={styles.container}>
@@ -150,6 +152,7 @@ export default function LoginScreen({ onEnter }: Props) {
         </View>
       )}
 
+      {/*
       <TouchableOpacity
         accessible
         accessibilityLabel="Continue with Google"
@@ -162,6 +165,7 @@ export default function LoginScreen({ onEnter }: Props) {
           {requesting ? 'Connecting to Google...' : 'Continue with Google'}
         </Text>
       </TouchableOpacity>
+      */}
 
       <TouchableOpacity
         accessible

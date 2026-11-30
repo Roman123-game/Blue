@@ -54,21 +54,6 @@ export default (c: ThemeColors) => StyleSheet.create({
     textAlign: "center",
   },
 
-  googleButton: {
-    width: "90%",
-    maxWidth: 400,
-    minHeight: 40,
-    height: 54,
-    borderRadius: 8,
-    backgroundColor: c.surface,
-    borderWidth: 1,
-    borderColor: c.surfaceBorder,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-  },
-
   enterButton: {
     width: "90%",
     maxWidth: 400,
@@ -81,21 +66,36 @@ export default (c: ThemeColors) => StyleSheet.create({
     justifyContent: "center",
   },
 
+  // googleButton: {
+  //   width: "90%",
+  //   maxWidth: 400,
+  //   minHeight: 40,
+  //   height: 54,
+  //   borderRadius: 8,
+  //   backgroundColor: c.surface,
+  //   borderWidth: 1,
+  //   borderColor: c.surfaceBorder,
+  //   flexDirection: "row",
+  //   alignItems: "center",
+  //   justifyContent: "center",
+  //   gap: 12,
+  // },
+
   buttonDisabled: {
     opacity: 0.6,
   },
 
-  googleIcon: {
-    color: "#4285f4",
-    fontSize: 20,
-    fontWeight: "700",
-  },
+  // googleIcon: {
+  //   color: "#4285f4",
+  //   fontSize: 20,
+  //   fontWeight: "700",
+  // },
 
-  googleButtonText: {
-    color: c.textPrimary,
-    fontSize: 16,
-    fontWeight: "600",
-  },
+  // googleButtonText: {
+  //   color: c.textPrimary,
+  //   fontSize: 16,
+  //   fontWeight: "600",
+  // },
 
   enterButtonText: {
     color: c.surface,
