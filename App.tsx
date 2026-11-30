@@ -9,6 +9,7 @@ import BottomNavigation, {
 } from './src/components/BottomNavigation';
 import { DistanceUnit } from './src/types/distance';
 import { ThemeProvider, type ThemeMode } from './src/theme';
+import useBluetooth from './src/hooks/useBluetooth';
 
 const styles = StyleSheet.create({
   app: {
@@ -21,6 +22,7 @@ const styles = StyleSheet.create({
 
 export default function App() {
   const systemColorScheme = useColorScheme();
+  const bluetooth = useBluetooth();
   const [entered, setEntered] = useState(false);
   const [userName, setUserName] = useState<string>();
   const [currentScreen, setCurrentScreen] = useState<AppScreen>('home');
@@ -40,6 +42,7 @@ export default function App() {
                   onBack={() => setEntered(false)}
                   userName={userName}
                   distanceUnit={distanceUnit}
+                  bluetooth={bluetooth}
                 />
               ) : (
                 <MenuScreen

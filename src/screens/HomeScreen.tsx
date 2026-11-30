@@ -21,13 +21,17 @@ interface Props {
   onBack?: () => void;
   userName?: string;
   distanceUnit?: DistanceUnit;
+  bluetooth?: BluetoothState;
 }
 
-export default function HomeScreen({
+type BluetoothState = ReturnType<typeof useBluetooth>;
+
+function HomeScreenContent({
   onBack: _onBack,
   userName,
   distanceUnit = 'meters',
-}: Props) {
+  bluetooth,
+}: Props & { bluetooth: BluetoothState }) {
   const {
     devices,
     scanning,
@@ -38,7 +42,7 @@ export default function HomeScreen({
     rssi,
     battery,
     connectionStatus,
-  } = useBluetooth();
+  } = bluetooth;
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -177,4 +181,16 @@ export default function HomeScreen({
 
     </View>
   );
+}
+
+function HomeScreenWithBluetooth(props: Props) {
+  const bluetooth = useBluetooth();
+  return <HomeScreenContent {...props} bluetooth={bluetooth} />;
+}
+
+export default function HomeScreen(props: Props) {
+  if (props.bluetooth) {
+    return <HomeScreenContent {...props} bluetooth={props.bluetooth} />;
+  }
+  return <HomeScreenWithBluetooth {...props} />;
 }
