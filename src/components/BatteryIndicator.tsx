@@ -31,7 +31,7 @@ return (
 </View>
 
 {battery === null ? (
-  <Text style={styles.value}>Not available</Text>
+  <Text style={styles.value}>N/A</Text>
 ) : (
   <View style={styles.readingRow}>
     <Text style={styles.measurement}>{battery}</Text>
