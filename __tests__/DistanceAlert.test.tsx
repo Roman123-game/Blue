@@ -50,11 +50,11 @@ describe('DistanceAlert', () => {
     jest.clearAllMocks();
   });
 
-  it('vibrates when distance exceeds the default 3 meter limit', () => {
+  it('vibrates when distance exceeds the default 5 meter limit', () => {
     let tree: renderer.ReactTestRenderer;
 
     renderer.act(() => {
-      tree = renderer.create(<DistanceAlert distanceMeters={3.1} />);
+      tree = renderer.create(<DistanceAlert distanceMeters={5.1} />);
     });
 
     expect(mockedVibration.vibrate).toHaveBeenCalledWith([1000, 1000, 1000], true);
@@ -64,11 +64,11 @@ describe('DistanceAlert', () => {
     });
   });
 
-  it('does not vibrate at the default 3 meter limit', () => {
+  it('does not vibrate at the default 5 meter limit', () => {
     let tree: renderer.ReactTestRenderer;
 
     renderer.act(() => {
-      tree = renderer.create(<DistanceAlert distanceMeters={3} />);
+      tree = renderer.create(<DistanceAlert distanceMeters={5} />);
     });
 
     expect(mockedVibration.vibrate).not.toHaveBeenCalled();
@@ -84,7 +84,7 @@ describe('DistanceAlert', () => {
 
     renderer.act(() => {
       tree = renderer.create(
-        <DistanceAlert distanceMeters={3.1} distanceUnit="feet" />,
+        <DistanceAlert distanceMeters={5.1} distanceUnit="feet" />,
       );
     });
 
@@ -94,19 +94,19 @@ describe('DistanceAlert', () => {
       .flat()
       .join('');
 
-    expect(alertText).toContain('Distance 10.17 ft');
+    expect(alertText).toContain('Distance 16.73 ft');
 
     renderer.act(() => {
       tree!.unmount();
     });
   });
 
-  it('keeps the alert threshold at 3 meters when feet are selected', () => {
+  it('keeps the alert threshold at 5 meters when feet are selected', () => {
     let tree: renderer.ReactTestRenderer;
 
     renderer.act(() => {
       tree = renderer.create(
-        <DistanceAlert distanceMeters={3} distanceUnit="feet" />,
+        <DistanceAlert distanceMeters={5} distanceUnit="feet" />,
       );
     });
 
@@ -118,11 +118,11 @@ describe('DistanceAlert', () => {
     });
   });
 
-  it('does not vibrate when distance is less than 3 meters', () => {
+  it('does not vibrate when distance is less than 5 meters', () => {
     let tree: renderer.ReactTestRenderer;
 
     renderer.act(() => {
-      tree = renderer.create(<DistanceAlert distanceMeters={2.99} />);
+      tree = renderer.create(<DistanceAlert distanceMeters={4.99} />);
     });
 
     expect(mockedVibration.vibrate).not.toHaveBeenCalled();

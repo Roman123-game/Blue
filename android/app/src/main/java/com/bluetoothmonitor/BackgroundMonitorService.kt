@@ -417,7 +417,7 @@ class BackgroundMonitorService : Service() {
     private const val PREFERENCES_NAME = "background_monitor"
     private const val NOTIFICATION_ID = 1001
     private const val ALERT_NOTIFICATION_ID = 1002
-    private const val DISTANCE_LIMIT_METERS = 3.0
+    private const val DISTANCE_LIMIT_METERS = 5.0
     private const val RSSI_SMOOTHING_WINDOW = 8
     private const val RSSI_POLL_INTERVAL_MS = 1_000L
     private const val RSSI_READ_TIMEOUT_MS = 5_000L

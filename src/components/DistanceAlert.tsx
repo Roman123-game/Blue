@@ -22,7 +22,7 @@ interface Props {
 export default function DistanceAlert({
   distanceMeters,
   distanceUnit = "meters",
-  limit = 3,
+  limit = 5,
 }: Props) {
   const [dismissed, setDismissed] = useState(false);
   const scale = useRef(
