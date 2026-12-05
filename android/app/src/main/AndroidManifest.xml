@@ -1,22 +1,19 @@
 
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- Location -->
+    <!-- Legacy location permission for Android 11 and older -->
     <uses-permission
         android:name="android.permission.ACCESS_FINE_LOCATION"
-        android:maxSdkVersion="30"
-        tools:node="replace" />
+        android:maxSdkVersion="30" />
 
     <uses-permission
         android:name="android.permission.ACCESS_COARSE_LOCATION"
-        android:maxSdkVersion="30"
-        tools:node="replace" />
+        android:maxSdkVersion="30" />
 
-    <!-- Bluetooth Android 12+ -->
+    <!-- Bluetooth permissions for Android 12+ -->
     <uses-permission
         android:name="android.permission.BLUETOOTH_SCAN"
         android:usesPermissionFlags="neverForLocation" />
@@ -24,7 +21,7 @@
     <uses-permission
         android:name="android.permission.BLUETOOTH_CONNECT" />
 
-    <!-- Legacy Bluetooth -->
+    <!-- Legacy Bluetooth permissions -->
     <uses-permission
         android:name="android.permission.BLUETOOTH"
         android:maxSdkVersion="30" />
