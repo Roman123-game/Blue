@@ -7,6 +7,10 @@ const DEFAULT_TX_POWER = -59;
 const DEFAULT_PATH_LOSS = 2.5;
 const METERS_TO_FEET = 3.28084;
 
+export function metersToFeet(distanceMeters: number): number {
+  return Number((distanceMeters * METERS_TO_FEET).toFixed(2));
+}
+
 function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
@@ -49,7 +53,7 @@ export function rssiToDistanceFeet(
   txPower = DEFAULT_TX_POWER,
   pathLossExponent = DEFAULT_PATH_LOSS
 ): number {
-  return Number((rssiToDistance(rssi, txPower, pathLossExponent) * METERS_TO_FEET).toFixed(2));
+  return metersToFeet(rssiToDistance(rssi, txPower, pathLossExponent));
 }
 
 export function rssiToDistancePercent(rssi: number): number {

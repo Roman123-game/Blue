@@ -115,6 +115,7 @@ describe('HomeScreen', () => {
     const screen = renderHomeScreen('feet');
     const tree = screen.toJSON();
     const treeString = JSON.stringify(tree);
+    const carTopView = screen.root.findByType(CarTopView);
     const distanceUnits = screen.root
       .findAllByType(Text)
       .map(text => String(text.props.children))
@@ -122,6 +123,7 @@ describe('HomeScreen', () => {
 
     expect(treeString).toContain('3.61');
     expect(distanceUnits).toEqual(['ft']);
+    expect(carTopView.props.distanceUnit).toBe('feet');
   });
 
   it('shows an icon for each sensor gauge', () => {

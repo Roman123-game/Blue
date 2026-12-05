@@ -11,13 +11,17 @@ import {
   Vibration,
 } from "react-native";
 import styles from "./DistanceAlert.styles";
+import { metersToFeet } from "../utils/rssiToDistance";
+import { DistanceUnit } from "../types/distance";
 
 interface Props {
   distanceMeters: number;
+  distanceUnit?: DistanceUnit;
   limit?: number;
 }
 export default function DistanceAlert({
   distanceMeters,
+  distanceUnit = "meters",
   limit = 3,
 }: Props) {
   const [dismissed, setDismissed] = useState(false);
@@ -83,6 +87,10 @@ export default function DistanceAlert({
     return null;
   }
 
+  const displayDistance =
+    distanceUnit === "feet" ? metersToFeet(distanceMeters) : distanceMeters;
+  const displayUnit = distanceUnit === "feet" ? "ft" : "m";
+
   return (
     <Animated.View
       style={[
@@ -103,7 +111,7 @@ export default function DistanceAlert({
        CHILD IN CAR
       </Text>
       <Text style={styles.distance}>
-        Distance {distanceMeters.toFixed(2)} m
+        Distance {displayDistance.toFixed(2)} {displayUnit}
       </Text>
       <TouchableOpacity
         style={styles.button}

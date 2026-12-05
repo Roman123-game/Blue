@@ -141,7 +141,7 @@ function HomeScreenContent({
 
           {distanceMeters !== null && (
             <View style={styles.carWrap}>
-              <CarTopView rssi={activeRssi} />
+              <CarTopView rssi={activeRssi} distanceUnit={distanceUnit} />
             </View>
           )}
 

@@ -79,6 +79,45 @@ describe('DistanceAlert', () => {
     });
   });
 
+  it('displays the alert distance in feet when feet are selected', () => {
+    let tree: renderer.ReactTestRenderer;
+
+    renderer.act(() => {
+      tree = renderer.create(
+        <DistanceAlert distanceMeters={3.1} distanceUnit="feet" />,
+      );
+    });
+
+    const alertText = tree!.root
+      .findAllByType('Text')
+      .map(text => text.props.children)
+      .flat()
+      .join('');
+
+    expect(alertText).toContain('Distance 10.17 ft');
+
+    renderer.act(() => {
+      tree!.unmount();
+    });
+  });
+
+  it('keeps the alert threshold at 3 meters when feet are selected', () => {
+    let tree: renderer.ReactTestRenderer;
+
+    renderer.act(() => {
+      tree = renderer.create(
+        <DistanceAlert distanceMeters={3} distanceUnit="feet" />,
+      );
+    });
+
+    expect(mockedVibration.vibrate).not.toHaveBeenCalled();
+    expect(tree!.toJSON()).toBeNull();
+
+    renderer.act(() => {
+      tree!.unmount();
+    });
+  });
+
   it('does not vibrate when distance is less than 3 meters', () => {
     let tree: renderer.ReactTestRenderer;
 

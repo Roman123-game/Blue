@@ -5,6 +5,7 @@ import styles from "./CarTopView.styles";
 import DraggableDot from "./DraggableDot";
 import DistanceAlert from "./DistanceAlert"
 import { rssiToDistance } from "../utils/rssiToDistance";
+import { DistanceUnit } from "../types/distance";
 
 export interface Point {
   x: number;
@@ -15,6 +16,7 @@ interface Props {
   size?: number;
   carScale?: number;
   rssi?: number | null;
+  distanceUnit?: DistanceUnit;
 }
 
 
@@ -22,6 +24,7 @@ export default function CarTopView({
   size = 220,
   carScale = 0.65,
   rssi,
+  distanceUnit = "meters",
 }: Props) {
 
   
@@ -340,6 +343,7 @@ export default function CarTopView({
 
       <DistanceAlert
         distanceMeters={distanceMeters}
+        distanceUnit={distanceUnit}
       />
 
 
